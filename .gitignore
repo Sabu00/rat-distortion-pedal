@@ -1,0 +1,25 @@
+# KiCad backups and autosaves
+*-backups/
+.history/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+\#auto_saved_files\#
+*~
+
+# KiCad caches
+fp-info-cache
+*-cache.lib
+*-cache.dcm
+
+# KiCad lock files
+*.lck
+
+# KiCad window and view settings for one computer
+*.kicad_prl
+
+# LTspice simulation output
+*.raw
+*.log
