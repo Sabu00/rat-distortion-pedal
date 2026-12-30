@@ -20,7 +20,7 @@
 
 ### Status
 
-- [ ] Research
+- [x] Research
 - [ ] Simulation
 - [ ] Breadboard
 - [ ] Schematic
@@ -35,6 +35,19 @@ The dated build log is in [log.md](log.md).
 **In progress**
 
 > **WRITE HERE:** One or two sentences on the path from the guitar to the amp. A block diagram would fit here.
+
+<p align="center">
+  <a href="docs/hand-schematic-and-calculations.pdf"><img src="docs/hand-schematic-and-calculations.png" width="100%" alt="Hand-drawn schematic of the pedal, with the bias, gain and filter calculations below it"></a>
+</p>
+<p align="center"><b>Hand-drawn schematic and calculations</b></p>
+
+| Calculation | Result |
+|---|---|
+| Bias voltage | 4.5 V |
+| Gain range | 1 to 2307 (theoretical) |
+| Treble gain path | 1.54 kHz |
+| Tone knob | 475 Hz to 32 kHz |
+| Power supply filter | 33.9 Hz |
 
 ### Gain
 
