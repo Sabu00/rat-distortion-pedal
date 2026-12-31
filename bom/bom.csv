@@ -4,7 +4,8 @@ ref,value,part number,supplier,link,qty,unit price (CAD),notes
 "R4, R10",47,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
 R5,560,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,"not in kit, use 510 + 47 in series on breadboard"
 R7,1.5k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,"not in kit, use 1k + 510 in series on breadboard"
-"R9, R13",10k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+R9,10k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+R13,4.7k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit; for the LED
 "R11, R12",100k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
 "C1, C9",22nF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
 C2,1nF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
