@@ -16,6 +16,10 @@ Newest entry at the top. Copy this template for each one:
 
 ---
 
+## 2026-12-30: parts and BOM
+
+**What I did:** Chose the parts and wrote the bill of materials. Nothing has been ordered yet.
+
 ## 2026-12-30: LTspice simulations
 
 **What I did:** Simulated the pedal one stage at a time and then the full circuit.

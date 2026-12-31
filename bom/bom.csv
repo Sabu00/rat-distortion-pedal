@@ -1,1 +1,37 @@
-ref,value,part number,supplier,link,qty,unit price (CAD)
+ref,value,part number,supplier,link,qty,unit price (CAD),notes
+"R1, R2, R8",1M,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,3,,price included in kit
+"R3, R6",1k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+"R4, R10",47,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+R5,560,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,"not in kit, use 510 + 47 in series on breadboard"
+R7,1.5k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,"not in kit, use 1k + 510 in series on breadboard"
+R9,10k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+"R11, R12",100k,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+"C1, C9",22nF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+C2,1nF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+C4,100pF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+C5,2.2uF electrolytic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+"C6, C7",4.7uF electrolytic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+C8,3.3nF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+"C10, C13",1uF electrolytic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit
+C11,100uF 16V electrolytic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+C12,100nF ceramic,,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+"D1, D2",1N4148,1N4148,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,2,,price included in kit; same job as 1N914
+D3,1N4007,1N4007,Hengzemei kit,https://www.amazon.ca/dp/B0GSPRF789,1,,price included in kit
+Q1,2N5458 JFET,2N5458,"Supremetronic, 290 College St, Toronto",,2,,"to buy, stock not confirmed; one is a spare"
+U1,OP07 DIP-8,OP07CP,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed; backup TL071 DIP-8"
+"Distortion, Filter, Volume",A100K pot,,A100K pot pack,https://www.amazon.ca/dp/B07FDV8548,3,,price included in pack
+"J1, J2",1/4 inch mono jack,,"Supremetronic, 290 College St, Toronto",,2,,"to buy, stock not confirmed"
+,9V battery snap with wires,,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed"
+,9V battery,,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed"
+,830-point breadboard,MB-102,Amazon.ca,https://www.amazon.ca/dp/B0GQ51517X,1,7.99,"not ordered yet, price before tax, seen Dec 30, 2026"
+,"22 AWG solid-core hookup wire, about 10 feet total in 2 or 3 colours",,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed; short breadboard links, must be solid not stranded"
+,Hengzemei 1390 pcs component kit,,Amazon.ca,https://www.amazon.ca/dp/B0GSPRF789,1,26.99,"not ordered yet, price before tax, seen Dec 30, 2026"
+,"A100K audio taper pots, pack of 10",,Amazon.ca,https://www.amazon.ca/dp/B07FDV8548,1,10.99,"not ordered yet, price before tax, seen Dec 30, 2026"
+R5,560,,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed; for the final PCB"
+R7,1.5k,,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed; for the final PCB"
+"C1, C9",22nF film,,"Supremetronic, 290 College St, Toronto",,2,,"to buy, stock not confirmed; for the final PCB"
+C2,1nF film,,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed; for the final PCB"
+C8,3.3nF film,,"Supremetronic, 290 College St, Toronto",,1,,"to buy, stock not confirmed; for the final PCB"
+,Jumper wires,,owned,,,,
+,Multimeter,,owned,,,,
+,Soldering iron,,owned,,,,
