@@ -1,35 +1,136 @@
-<h1 align="center">Rat Distortion Pedal</h1>
+<h1 align="center"><img src="media/banner.png" width="100%" alt="Rat Distortion Pedal, next to a 3D render of the board"></h1>
 
-<h3 align="center">A guitar distortion pedal based on the ProCo Rat, designed in KiCad</h3>
+<h3 align="center">A guitar distortion pedal based on the ProCo Rat</h3>
+
+<p align="center">
+  <img src="media/badges/kicad.svg" alt="Designed in KiCad 10">
+  <img src="media/badges/ltspice.svg" alt="Simulated in LTspice">
+  <img src="media/badges/pcb.svg" alt="PCB: 2 layers">
+  <img src="media/badges/build.svg" alt="Build: coming soon">
+</p>
 
 <p align="center">
   <a href="#how-it-works">How It Works</a> ·
-  <a href="#simulation">Simulation</a> ·
+  <a href="#gain">Gain</a> ·
+  <a href="#clipping">Clipping</a> ·
+  <a href="#filter">Filter</a> ·
+  <a href="#buffer">Buffer</a> ·
   <a href="#schematic">Schematic</a> ·
   <a href="#pcb">PCB</a> ·
-  <a href="#credits">Credits</a> ·
-  <a href="#whats-next">What's Next</a>
+  <a href="#progress">Progress</a> ·
+  <a href="#credits">Credits</a>
 </p>
 
-## Overview
-
 The ProCo Rat is a classic distortion pedal that uses simple diode clipping to get its sound. I've wanted to do a project like this for a while, and the Rat is a nice, simple pedal that isn't too complicated to start with. I also want to expand my pedal collection, and what better way than to build one myself?
-
-### Status
-
-- [x] Research
-- [x] Simulation
-- [ ] Breadboard
-- [x] Schematic
-- [ ] PCB
-- [ ] Build
-- [ ] Testing
-
-The dated build log is in [log.md](log.md).
 
 ## How It Works
 
 The guitar signal goes through four stages: the op-amp makes it bigger, the diodes clip it, the tone filter softens it, and the buffer sends it to the volume knob and the amp.
+
+I simulated each stage in LTspice, then the full circuit. The files are in [simulation/](simulation).
+
+<sub>The plots below are not the original LTspice images. They were modified to make them easier to see: thicker lines, bigger text, and no phase lines. Click a plot to see the original, or find them all in [simulation/plots/](simulation/plots).</sub>
+
+## Gain
+
+The signal first goes through two small filters. One removes the DC part of the guitar signal (below 7.2 Hz) and the other takes off radio noise. The signal is then centred on the 4.5 V bias voltage, so it has room to swing both up and down, and amplified by the op-amp.
+
+The distortion knob controls how much gain there is. In ideal conditions, it ranges from 1 to 2307. Two gain paths also decide which frequencies get amplified the most, to give a cleaner final sound. The lows get less gain, and the gain rises through the bass path (60.5 Hz) and the treble path (1.54 kHz). At the very top, a small capacitor trims the highs above 15.9 kHz at full gain. The real op-amp can't reach the ideal gain at high frequencies, which shows up in the simulation below.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="simulation/plots/gain-100k-ideal-ac.png"><img src="simulation/plots/clear/gain-100k-ideal-ac.png" width="400" alt="Gain against frequency with an ideal op-amp"></a></td>
+    <td align="center"><a href="simulation/plots/gain-100k-op07-ac.png"><img src="simulation/plots/clear/gain-100k-op07-ac.png" width="400" alt="Gain against frequency with the OP07, with a peak around 740 Hz"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Ideal op-amp</b></td>
+    <td align="center"><b>OP07</b></td>
+  </tr>
+</table>
+
+**Simulation, gain:** The max gain is 2307x with hand calculations, about 2100x with an ideal op-amp, and about 1680x with the OP07, which peaks around 740 Hz. At 10 kHz the OP07 has about 23 times less gain than the ideal one due to its limited gain-bandwidth product, so the higher the frequency, the less gain it can deliver.
+
+## Clipping
+
+After the signal is amplified, a capacitor removes the DC again. Two diodes facing opposite ways then clip the top and bottom of the wave at about ±0.64 V.
+
+Chopping off the peaks changes the shape of the wave, which adds new harmonics that make it sound grittier and more crackly. As you turn the distortion knob up, a bigger part of each peak gets chopped off, so the sound gets more distorted.
+
+<p align="center">
+  <a href="simulation/plots/clipping-9k1-op07-tran.png"><img src="simulation/plots/clear/clipping-9k1-op07-tran.png" width="620" alt="The op-amp output and the smaller, flat-topped wave after the diodes"></a>
+</p>
+
+**Simulation, clipping:** The op-amp output (red) swings from 1 V to 8 V, and the diodes cut it to around ±0.63 V centred on 0 V (green).
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="simulation/plots/clipping-500-op07-tran.png"><img src="simulation/plots/clear/clipping-500-op07-tran.png" width="400" alt="Smooth wave at low distortion"></a></td>
+    <td align="center"><a href="simulation/plots/clipping-100k-op07-tran.png"><img src="simulation/plots/clear/clipping-100k-op07-tran.png" width="400" alt="Nearly square wave at full distortion"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Low distortion (500 Ω)</b></td>
+    <td align="center"><b>Full distortion (100k)</b></td>
+  </tr>
+</table>
+
+**Simulation, distortion knob:** The wave is very close to a sine at 500 Ω and nearly square at 100k.
+
+<details>
+<summary><b>Other diodes I tried</b></summary>
+<br>
+
+I also tried other diodes. The LED and germanium ones use typical models.
+
+| Diode | Clips at |
+|---|---|
+| 1N914 | about 0.64 V |
+| Red LED | about 1.6 V |
+| Germanium | about 0.33 V |
+
+</details>
+
+## Filter
+
+The tone knob adjusts how warm the final sound feels. Hard clipping leaves sharp corners on the wave, and sharp corners are made of lots of high frequencies, which sound harsh to our ears. The tone knob is a low-pass filter that turns down those high frequencies and rounds out the corners.
+
+With the knob at 0, the cutoff is about 32 kHz, so almost everything gets through and the sound is bright. With the knob all the way up, the cutoff drops to 475 Hz and the sound is much warmer.
+
+<p align="center">
+  <a href="simulation/plots/filter-min-max-ac.png"><img src="simulation/plots/clear/filter-min-max-ac.png" width="620" alt="Filter response with the tone knob at both ends"></a>
+</p>
+
+**Simulation, tone knob:** The cutoffs are at about 475 Hz (blue) and 32 kHz (green), which match my calculations.
+
+## Buffer
+
+The JFET works as a voltage follower. It draws almost no current from the filter, but it can drive the volume knob and the amp after it. The volume knob is a simple voltage divider: the higher the wiper sits on the resistor, the louder the output.
+
+Without the buffer, the volume knob and R9 would pull current straight through the tone filter and most of the signal would be lost. In my simulation, the output dropped from 0.47 V to 0.05 V without the JFET.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="simulation/plots/buffer-with-jfet-tran.png"><img src="simulation/plots/clear/buffer-with-jfet-tran.png" width="400" alt="Output with the JFET, almost as big as the filter signal"></a></td>
+    <td align="center"><a href="simulation/plots/buffer-no-jfet-tran.png"><img src="simulation/plots/clear/buffer-no-jfet-tran.png" width="400" alt="Output without the JFET, much smaller than the filter signal"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>With the JFET</b></td>
+    <td align="center"><b>Without the JFET</b></td>
+  </tr>
+</table>
+
+**Simulation, buffer:** The output (red) peaks at 0.47 V with the JFET and 0.05 V without it, because the volume knob and R9 load the filter. The 2N5458 uses a typical model, so the real one will differ.
+
+## Full Circuit
+
+<p align="center">
+  <a href="simulation/plots/full-circuit-tran.png"><img src="simulation/plots/clear/full-circuit-tran.png" width="620" alt="The input sine and the bigger distorted output of the full circuit"></a>
+</p>
+
+**Simulation, full circuit:** A 0.1 V sine goes in and a 0.47 V distorted wave comes out, with the tone knob at 100k and full volume.
+
+## Schematic
+
+I drew the circuit by hand first and did the calculations, then drew it in KiCad.
 
 <p align="center">
   <a href="docs/hand-schematic-and-calculations.pdf"><img src="docs/hand-schematic-and-calculations.png" width="100%" alt="Hand-drawn schematic of the pedal, with the bias, gain and filter calculations below it"></a>
@@ -43,103 +144,6 @@ The guitar signal goes through four stages: the op-amp makes it bigger, the diod
 | Treble gain path | 1.54 kHz |
 | Tone knob | 475 Hz to 32 kHz |
 | Power supply filter | 33.9 Hz |
-
-### Gain
-
-The signal first goes through two small filters. One removes the DC part of the guitar signal (below 7.2 Hz) and the other takes off radio noise. The signal is then centred on the 4.5 V bias voltage, so it has room to swing both up and down, and amplified by the op-amp.
-
-The distortion knob controls how much gain there is. In ideal conditions, it ranges from 1 to 2307. Two gain paths also decide which frequencies get amplified the most, to give a cleaner final sound. The lows get less gain, and the gain rises through the bass path (60.5 Hz) and the treble path (1.54 kHz). At the very top, a small capacitor trims the highs above 15.9 kHz at full gain. The real op-amp can't reach the ideal gain at high frequencies, which shows up in the [simulation](#simulation).
-
-### Clipping
-
-After the signal is amplified, a capacitor removes the DC again. Two diodes facing opposite ways then clip the top and bottom of the wave at about ±0.64 V.
-
-Chopping off the peaks changes the shape of the wave, which adds new harmonics that make it sound grittier and more crackly. As you turn the distortion knob up, a bigger part of each peak gets chopped off, so the sound gets more distorted.
-
-### Filter
-
-The tone knob adjusts how warm the final sound feels. Hard clipping leaves sharp corners on the wave, and sharp corners are made of lots of high frequencies, which sound harsh to our ears. The tone knob is a low-pass filter that turns down those high frequencies and rounds out the corners.
-
-With the knob at 0, the cutoff is about 32 kHz, so almost everything gets through and the sound is bright. With the knob all the way up, the cutoff drops to 475 Hz and the sound is much warmer.
-
-### Buffer
-
-The JFET works as a voltage follower. It draws almost no current from the filter, but it can drive the volume knob and the amp after it. The volume knob is a simple voltage divider: the higher the wiper sits on the resistor, the louder the output.
-
-Without the buffer, the volume knob and R9 would pull current straight through the tone filter and most of the signal would be lost. In my simulation, the output dropped from 0.47 V to 0.05 V without the JFET.
-
-## Simulation
-
-I simulated the pedal in LTspice one stage at a time, then the full circuit. The files are in [simulation/](simulation).
-
-The plots below are not the original LTspice images. They were modified to make them easier to see: thicker lines, bigger text, and no phase lines. Click a plot to see the original, or find them all in [simulation/plots/](simulation/plots).
-
-<table align="center">
-  <tr>
-    <td align="center"><a href="simulation/plots/gain-100k-ideal-ac.png"><img src="simulation/plots/clear/gain-100k-ideal-ac.png" width="400" alt="Gain against frequency with an ideal op-amp"></a></td>
-    <td align="center"><a href="simulation/plots/gain-100k-op07-ac.png"><img src="simulation/plots/clear/gain-100k-op07-ac.png" width="400" alt="Gain against frequency with the OP07, with a peak around 740 Hz"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Ideal op-amp</b></td>
-    <td align="center"><b>OP07</b></td>
-  </tr>
-</table>
-
-**Gain:** The max gain is 2307x with hand calculations, about 2100x with an ideal op-amp, and about 1680x with the OP07, which peaks around 740 Hz. At 10 kHz the OP07 has about 23 times less gain than the ideal one due to its limited gain-bandwidth product, so the higher the frequency, the less gain it can deliver.
-
-<p align="center">
-  <a href="simulation/plots/clipping-9k1-op07-tran.png"><img src="simulation/plots/clear/clipping-9k1-op07-tran.png" width="620" alt="The op-amp output and the smaller, flat-topped wave after the diodes"></a>
-</p>
-
-**Clipping:** The op-amp output (red) swings from 1 V to 8 V, and the diodes cut it to around ±0.63 V centred on 0 V (green).
-
-<table align="center">
-  <tr>
-    <td align="center"><a href="simulation/plots/clipping-500-op07-tran.png"><img src="simulation/plots/clear/clipping-500-op07-tran.png" width="400" alt="Smooth wave at low distortion"></a></td>
-    <td align="center"><a href="simulation/plots/clipping-100k-op07-tran.png"><img src="simulation/plots/clear/clipping-100k-op07-tran.png" width="400" alt="Nearly square wave at full distortion"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Low distortion (500 Ω)</b></td>
-    <td align="center"><b>Full distortion (100k)</b></td>
-  </tr>
-</table>
-
-**Distortion knob:** The wave is very close to a sine at 500 Ω and nearly square at 100k.
-
-<p align="center">
-  <a href="simulation/plots/filter-min-max-ac.png"><img src="simulation/plots/clear/filter-min-max-ac.png" width="620" alt="Filter response with the tone knob at both ends"></a>
-</p>
-
-**Tone knob:** The cutoffs are at about 475 Hz (blue) and 32 kHz (green), which match my calculations.
-
-<table align="center">
-  <tr>
-    <td align="center"><a href="simulation/plots/buffer-with-jfet-tran.png"><img src="simulation/plots/clear/buffer-with-jfet-tran.png" width="400" alt="Output with the JFET, almost as big as the filter signal"></a></td>
-    <td align="center"><a href="simulation/plots/buffer-no-jfet-tran.png"><img src="simulation/plots/clear/buffer-no-jfet-tran.png" width="400" alt="Output without the JFET, much smaller than the filter signal"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><b>With the JFET</b></td>
-    <td align="center"><b>Without the JFET</b></td>
-  </tr>
-</table>
-
-**Buffer:** The output (red) peaks at 0.47 V with the JFET and 0.05 V without it, because the volume knob and R9 load the filter. The 2N5458 uses a typical model, so the real one will differ.
-
-<p align="center">
-  <a href="simulation/plots/full-circuit-tran.png"><img src="simulation/plots/clear/full-circuit-tran.png" width="620" alt="The input sine and the bigger distorted output of the full circuit"></a>
-</p>
-
-**Full circuit:** A 0.1 V sine goes in and a 0.47 V distorted wave comes out, with the tone knob at 100k and full volume.
-
-**Clipping diodes:** I also tried other diodes. The LED and germanium ones use typical models.
-
-| Diode | Clips at |
-|---|---|
-| 1N914 | about 0.64 V |
-| Red LED | about 1.6 V |
-| Germanium | about 0.33 V |
-
-## Schematic
 
 <p align="center">
   <a href="docs/schematic.pdf"><img src="docs/schematic.svg" width="100%" alt="KiCad schematic of the pedal, with the audio path on top and the power supply and connectors below"></a>
@@ -166,6 +170,28 @@ This schematic is based on the ElectroSmash analysis of the ProCo Rat. This is m
 This is still a draft. I'll check it against the breadboard and the real parts before I order it.
 
 I tried to make the board as compact as possible while still respecting all the design rules. It has two layers with no vias, and a ground fill on both sides. I also put all the knobs at the top and the input and output wires at the bottom, so that the final pedal looks nice.
+
+## Progress
+
+<p align="center">
+  <img src="media/progress.svg" width="840" alt="Research, simulation and schematic are done. The PCB is a draft. The breadboard is up next, then the build and testing.">
+</p>
+
+The dated build log is in [log.md](log.md).
+
+<details>
+<summary><b>What's in each folder</b></summary>
+<br>
+
+| Folder | What's in it |
+|---|---|
+| [hardware/](hardware) | KiCad schematic and board |
+| [simulation/](simulation) | LTspice files and plots |
+| [docs/](docs) | Hand-drawn schematic, calculations and schematic PDF |
+| [bom/](bom) | Parts list |
+| [media/](media) | Renders and images |
+
+</details>
 
 ## Credits
 

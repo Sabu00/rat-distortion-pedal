@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="118" viewBox="0 0 840 118" role="img" aria-label="Progress: Research done, Simulation done, Schematic done, PCB draft, Breadboard next, Build todo, Testing todo">
+<g fill="none" stroke-linecap="round" stroke-width="6"><path d="M60 40H420" stroke="#d9803f"/><path d="M420 40H780" stroke="#6e7681" stroke-opacity=".45" stroke-width="4" stroke-dasharray="1 11"/></g>
+<circle cx="60" cy="40" r="19" fill="#d9803f"/><path d="M52 41l6 6 11-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="60" y="85" font-size="15" font-weight="600" fill="#8b949e">Research</text><text x="60" y="105" font-size="12" fill="#d9803f">Done</text></g>
+<circle cx="180" cy="40" r="19" fill="#d9803f"/><path d="M172 41l6 6 11-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="180" y="85" font-size="15" font-weight="600" fill="#8b949e">Simulation</text><text x="180" y="105" font-size="12" fill="#d9803f">Done</text></g>
+<circle cx="300" cy="40" r="19" fill="#d9803f"/><path d="M292 41l6 6 11-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="300" y="85" font-size="15" font-weight="600" fill="#8b949e">Schematic</text><text x="300" y="105" font-size="12" fill="#d9803f">Done</text></g>
+<circle cx="420" cy="40" r="17" fill="#2a1d14" stroke="#d9803f" stroke-width="4"/><path d="M420 30a10 10 0 0 0 0 20z" fill="#d9803f"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="420" y="85" font-size="15" font-weight="600" fill="#8b949e">PCB</text><text x="420" y="105" font-size="12" fill="#d9803f">Draft</text></g>
+<circle cx="540" cy="40" r="17" fill="#161b22" stroke="#d9803f" stroke-width="3"/><circle cx="540" cy="40" r="5" fill="#d9803f"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="540" y="85" font-size="15" font-weight="600" fill="#8b949e">Breadboard</text><text x="540" y="105" font-size="12" fill="#d9803f">Up next</text></g>
+<circle cx="660" cy="40" r="17" fill="#161b22" stroke="#6e7681" stroke-width="3"/><circle cx="660" cy="40" r="5" fill="#6e7681"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="660" y="85" font-size="15" font-weight="600" fill="#8b949e">Build</text><text x="660" y="105" font-size="12" fill="#8b949e">To do</text></g>
+<circle cx="780" cy="40" r="17" fill="#161b22" stroke="#6e7681" stroke-width="3"/><circle cx="780" cy="40" r="5" fill="#6e7681"/>
+<g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle"><text x="780" y="85" font-size="15" font-weight="600" fill="#8b949e">Testing</text><text x="780" y="105" font-size="12" fill="#8b949e">To do</text></g>
+</svg>
