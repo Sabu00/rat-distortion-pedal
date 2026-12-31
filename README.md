@@ -7,16 +7,13 @@
   <a href="#simulation">Simulation</a> ·
   <a href="#schematic">Schematic</a> ·
   <a href="#pcb">PCB</a> ·
-  <a href="#build">Build</a> ·
-  <a href="#results">Results</a> ·
-  <a href="#credits">Credits</a>
+  <a href="#credits">Credits</a> ·
+  <a href="#whats-next">What's Next</a>
 </p>
 
 ## Overview
 
-**In progress**
-
-> **WRITE HERE:** What the pedal is, why you picked the Rat, and what you wanted to learn.
+The ProCo Rat is a classic distortion pedal that uses simple diode clipping to get its sound. I've wanted to do a project like this for a while, and the Rat is a nice, simple pedal that isn't too complicated to start with. I also want to expand my pedal collection, and what better way than to build one myself?
 
 ### Status
 
@@ -32,9 +29,7 @@ The dated build log is in [log.md](log.md).
 
 ## How It Works
 
-**In progress**
-
-> **WRITE HERE:** One or two sentences on the path from the guitar to the amp. A block diagram would fit here.
+The guitar signal goes through four stages: the op-amp makes it bigger, the diodes clip it, the tone filter softens it, and the buffer sends it to the volume knob and the amp.
 
 <p align="center">
   <a href="docs/hand-schematic-and-calculations.pdf"><img src="docs/hand-schematic-and-calculations.png" width="100%" alt="Hand-drawn schematic of the pedal, with the bias, gain and filter calculations below it"></a>
@@ -51,19 +46,27 @@ The dated build log is in [log.md](log.md).
 
 ### Gain
 
-> **WRITE HERE:** How the op-amp stage makes the signal bigger, and what the distortion knob changes.
+The signal first goes through two small filters. One removes the DC part of the guitar signal (below 7.2 Hz) and the other takes off radio noise. The signal is then centred on the 4.5 V bias voltage, so it has room to swing both up and down, and amplified by the op-amp.
+
+The distortion knob controls how much gain there is. In ideal conditions, it ranges from 1 to 2307. Two gain paths also decide which frequencies get amplified the most, to give a cleaner final sound. The lows get less gain, and the gain rises through the bass path (60.5 Hz) and the treble path (1.54 kHz). At the very top, a small capacitor trims the highs above 15.9 kHz at full gain. The real op-amp can't reach the ideal gain at high frequencies, which shows up in the [simulation](#simulation).
 
 ### Clipping
 
-> **WRITE HERE:** What the diodes do to the waveform, and why that sounds like distortion.
+After the signal is amplified, a capacitor removes the DC again. Two diodes facing opposite ways then clip the top and bottom of the wave at about ±0.64 V.
+
+Chopping off the peaks changes the shape of the wave, which adds new harmonics that make it sound grittier and more crackly. As you turn the distortion knob up, a bigger part of each peak gets chopped off, so the sound gets more distorted.
 
 ### Filter
 
-> **WRITE HERE:** What the filter knob does, with your cutoff frequency calculation.
+The tone knob adjusts how warm the final sound feels. Hard clipping leaves sharp corners on the wave, and sharp corners are made of lots of high frequencies, which sound harsh to our ears. The tone knob is a low-pass filter that turns down those high frequencies and rounds out the corners.
+
+With the knob at 0, the cutoff is about 32 kHz, so almost everything gets through and the sound is bright. With the knob all the way up, the cutoff drops to 475 Hz and the sound is much warmer.
 
 ### Buffer
 
-> **WRITE HERE:** Why the output needs a buffer, and what would happen without one.
+The JFET works as a voltage follower. It draws almost no current from the filter, but it can drive the volume knob and the amp after it. The volume knob is a simple voltage divider: the higher the wiper sits on the resistor, the louder the output.
+
+Without the buffer, the volume knob and R9 would pull current straight through the tone filter and most of the signal would be lost. In my simulation, the output dropped from 0.47 V to 0.05 V without the JFET.
 
 ## Simulation
 
@@ -138,18 +141,19 @@ The plots below are not the original LTspice images. They were modified to make 
 
 ## Schematic
 
-**In progress**
-
 <p align="center">
   <a href="docs/schematic.pdf"><img src="docs/schematic.svg" width="100%" alt="KiCad schematic of the pedal, with the audio path on top and the power supply and connectors below"></a>
 </p>
 <p align="center"><b>KiCad schematic</b></p>
 
-> **WRITE HERE:** Add the schematic image, then explain any parts or values you chose yourself or changed from the original.
+This schematic is based on the ElectroSmash analysis of the ProCo Rat. This is my first pedal and I wanted to start off relatively simple, so I kept the circuit close to the original. The main differences are:
+
+- **Op-amp:** an OP07, which doesn't need the extra compensation capacitor (C3) in my hand-drawn schematic.
+- **Diodes:** 1N4148 for clipping, which do the same job as the 1N914, and a 1N4007 for power protection.
+- **LED:** a power LED with its own resistor (R13).
+- **Battery switch:** a stereo input jack that connects the battery only when a cable is plugged in.
 
 ## PCB
-
-**In progress**
 
 <table align="center">
   <tr>
@@ -159,38 +163,16 @@ The plots below are not the original LTspice images. They were modified to make 
 </table>
 <p align="center"><b>3D render of the draft board (48 x 48 mm)</b></p>
 
-> **WRITE HERE:** Add the layout and a 3D render, then explain your main layout choices.
+This is still a draft. I'll check it against the breadboard and the real parts before I order it.
 
-## Build
-
-**In progress**
-
-> **WRITE HERE:** Add photos of the breadboard and the finished pedal, then describe how the build went. The parts list is in [bom/bom.csv](bom/bom.csv).
-
-## Results
-
-**In progress**
-
-> **WRITE HERE:** How the simulation, breadboard and PCB compare, and why they differ. Add scope shots, a sound clip and the main rows from [test/results.csv](test/results.csv).
-
-| Test | Setting | Simulated | Breadboard | PCB |
-|---|---|---|---|---|
-
-## Hardest Bug
-
-**In progress**
-
-> **WRITE HERE:** What went wrong, what you tried, and how you found the real cause.
-
-## What I'd Change in Rev B
-
-**In progress**
-
-> **WRITE HERE:** What you would do differently on the next board, and why.
+I tried to make the board as compact as possible while still respecting all the design rules. It has two layers with no vias, and a ground fill on both sides. I also put all the knobs at the top and the input and output wires at the bottom, so that the final pedal looks nice.
 
 ## Credits
 
 - **Original circuit:** the ProCo Rat, by Pro Co Sound
 - **Circuit analysis:** [ElectroSmash, Pro Co Rat Analysis](https://web.archive.org/web/20260518121947/https://electrosmash.com/proco-rat) (Wayback Machine copy, since the original page is offline)
+- **Tools:** KiCad for the schematic and PCB, LTspice for the simulations
 
-> **WRITE HERE:** Anyone who helped, plus any other references, libraries or tools you used.
+## What's Next
+
+Build coming soon! Next I'll get the parts, build the pedal on a breadboard and test it, then order the PCB. The parts list is in [bom/bom.csv](bom/bom.csv).
