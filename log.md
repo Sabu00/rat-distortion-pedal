@@ -16,6 +16,16 @@ Newest entry at the top. Copy this template for each one:
 
 ---
 
+## 2026-12-30: KiCad schematic
+
+**What I did:** Drew the full schematic in KiCad, added the connectors and LED, and passed ERC. Claude tidied the layout.
+
+**What broke:** The tone and volume pots were backwards, two capacitors were both named C8, and R6 had no value.
+
+**Why:** I mixed up pins 1 and 3 on the pots. ERC doesn't catch backwards pots.
+
+**Next step:** Footprints and a draft PCB layout.
+
 ## 2026-12-30: parts and BOM
 
 **What I did:** Chose the parts and wrote the bill of materials. Nothing has been ordered yet.

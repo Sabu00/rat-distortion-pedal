@@ -23,7 +23,7 @@
 - [x] Research
 - [x] Simulation
 - [ ] Breadboard
-- [ ] Schematic
+- [x] Schematic
 - [ ] PCB
 - [ ] Build
 - [ ] Testing
@@ -139,6 +139,11 @@ The plots below are not the original LTspice images. They were modified to make 
 ## Schematic
 
 **In progress**
+
+<p align="center">
+  <a href="docs/schematic.pdf"><img src="docs/schematic.svg" width="100%" alt="KiCad schematic of the pedal, with the audio path on top and the power supply and connectors below"></a>
+</p>
+<p align="center"><b>KiCad schematic</b></p>
 
 > **WRITE HERE:** Add the schematic image, then explain any parts or values you chose yourself or changed from the original.
 
