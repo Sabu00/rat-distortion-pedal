@@ -1,0 +1,6 @@
+# .asc files are LTspice schematics, not AGS Script
+*.asc linguist-detectable=false
+
+# Count the KiCad files as the project language
+*.kicad_sch linguist-detectable
+*.kicad_pcb linguist-detectable
