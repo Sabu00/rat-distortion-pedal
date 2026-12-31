@@ -16,6 +16,16 @@ Newest entry at the top. Copy this template for each one:
 
 ---
 
+## 2026-12-30: draft PCB layout
+
+**What I did:** Assigned footprints, placed 37 parts and 4 screw holes, routed the board on two layers with no vias, and added ground fills on both sides. DRC has 0 errors and 0 unconnected items.
+
+**What broke:** The first layout was 80 x 55 mm with a lot of wasted space, and DRC gave 98 warnings about overlapping text.
+
+**Fix:** Moved the parts into rows, which got the board down to 48 x 48 mm, then made room for the text.
+
+**Next step:** Order parts, build the breadboard, then check the capacitor sizes and 2N5458 pins before ordering the PCB.
+
 ## 2026-12-30: KiCad schematic
 
 **What I did:** Drew the full schematic in KiCad, added the connectors and LED, and passed ERC. Claude tidied the layout.

@@ -151,6 +151,14 @@ The plots below are not the original LTspice images. They were modified to make 
 
 **In progress**
 
+<table align="center">
+  <tr>
+    <td align="center"><a href="media/pcb-3d-angle.png"><img src="media/pcb-3d-angle.png" width="400" alt="3D render of the draft board seen from an angle"></a></td>
+    <td align="center"><a href="media/pcb-3d-top.png"><img src="media/pcb-3d-top.png" width="400" alt="3D render of the draft board seen from above"></a></td>
+  </tr>
+</table>
+<p align="center"><b>3D render of the draft board (48 x 48 mm)</b></p>
+
 > **WRITE HERE:** Add the layout and a 3D render, then explain your main layout choices.
 
 ## Build
